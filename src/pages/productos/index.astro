@@ -1,0 +1,29 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import OfferCard from '../../components/OfferCard.astro';
+import categories from '../../../data/categories.json';
+import products from '../../../data/products.json';
+import providers from '../../../data/providers.json';
+import locations from '../../../data/locations.json';
+import levels from '../../../data/levels.json';
+import ChevronLeftIcon from '@tabler/icons/outline/chevron-left.svg?raw';
+import ChevronRightIcon from '@tabler/icons/outline/chevron-right.svg?raw';
+const providerById = Object.fromEntries(providers.map((provider) => [provider.id, provider]));
+const levelById = Object.fromEntries(levels.map((level) => [level.id, level]));
+const categoryById = Object.fromEntries(categories.map((category) => [category.id, category.name]));
+const offers = products.map((item) => { const business = providerById[item.providerId]; return { item, business, level: levelById[business?.levelId], categoryName: categoryById[item.categoryId], zones: (item.locationIds || []).map((id) => locations.find((zone) => zone.id === id)).filter(Boolean), rank: levelById[business?.levelId]?.rank || 0 }; }).sort((a, b) => b.rank - a.rank);
+const premium = offers.filter((offer) => offer.rank >= 3);
+const carousel = offers.filter((offer) => offer.rank >= 2).slice(0, 9);
+---
+<SiteLayout current="/productos/" title="Productos recomendados — Buen Punto GDL" description="Descubre productos de emprendedores y negocios locales por categoría y zona.">
+  <section class="page-hero"><div class="wrap"><p class="eyebrow">La selección Buen Punto</p><h1>Descubre productos<br />de aquí y de allá.</h1><p>Explora por categoría, zona o negocio. Encuentra productos recomendados y negocios que vale la pena conocer.</p></div></section>
+  <section class="page-content wrap">
+    {premium.length > 0 ? <section class="swiper-section directory-swiper-block"><div class="directory-shelf-title"><div><p class="section-kicker">Nuestros favoritos</p><h2>Productos destacados</h2></div></div><div class="swiper" data-swiper="hero"><div class="swiper-wrapper">{premium.map(({ item, business, level, categoryName, zones }) => <div class="swiper-slide"><OfferCard item={item} business={business} level={level} categoryName={categoryName} zones={zones} /></div>)}</div><div class="swiper-pagination"></div><button class="swiper-button-prev" type="button" aria-label="Producto anterior"><span set:html={ChevronLeftIcon} aria-hidden="true"></span></button><button class="swiper-button-next" type="button" aria-label="Siguiente producto"><span set:html={ChevronRightIcon} aria-hidden="true"></span></button></div></section> : <p class="directory-empty featured-empty">Por el momento no hay productos destacados. Pronto habrá nuevas opciones para descubrir.</p>}
+    {carousel.length > 0 ? <section class="swiper-section directory-swiper-block"><div class="directory-shelf-title"><div><p class="section-kicker">Selección local</p><h2>Productos recomendados</h2></div></div><div class="swiper offer-swiper" data-swiper="carousel"><div class="swiper-wrapper">{carousel.map(({ item, business, level, categoryName, zones }) => <div class="swiper-slide"><OfferCard item={item} business={business} level={level} categoryName={categoryName} zones={zones} /></div>)}</div><div class="swiper-pagination"></div><button class="swiper-button-prev" type="button" aria-label="Producto anterior"><span set:html={ChevronLeftIcon} aria-hidden="true"></span></button><button class="swiper-button-next" type="button" aria-label="Siguiente producto"><span set:html={ChevronRightIcon} aria-hidden="true"></span></button></div></section> : <p class="directory-empty featured-empty">Por el momento no hay productos recomendados. Estamos preparando nuevas opciones para ti.</p>}
+    <div data-directory>
+      <div class="directory-filters" aria-label="Filtrar todos los productos"><label>Categoría<select data-directory-filter="category"><option value="all">Todas las categorías</option>{categories.filter((category) => category.active).map((category) => <option value={category.id}>{category.name}</option>)}</select></label><label>Zona<select data-directory-filter="zone"><option value="all">Todas las zonas</option>{locations.filter((zone) => zone.active).map((zone) => <option value={zone.id}>{zone.name}</option>)}</select></label><label>Negocio<select data-directory-filter="business"><option value="all">Todos los negocios</option>{providers.map((provider) => <option value={provider.id}>{provider.name}</option>)}<option value="buen-punto">Selección Buen Punto</option></select></label></div>
+      <div class="directory-shelf-title"><div><p class="section-kicker">Catálogo completo</p><h2>Todos los productos</h2></div></div><div class="product-grid directory-grid">{offers.map(({ item, business, level, categoryName, zones }) => <OfferCard item={item} business={business} level={level} categoryName={categoryName} zones={zones} />)}</div>
+      <p class="directory-empty" hidden>No encontramos productos con esos filtros. Prueba otra categoría, zona o negocio.</p>
+    </div>
+  </section>
+</SiteLayout>

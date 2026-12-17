@@ -1,0 +1,262 @@
+[
+  {
+    "id": "muestra-01",
+    "name": "Café Nube de Barrio",
+    "slug": "cafe-nube-de-barrio",
+    "category": "Café y repostería",
+    "logo": null,
+    "description": "Café de origen, pan recién hecho y cajas para compartir en cualquier ocasión.",
+    "image": "https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=900&q=80",
+    "imageAlt": "Cafetería con café servido",
+    "gallery": [
+      "https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80"
+    ],
+    "demo": false,
+    "locationIds": [
+      "guadalajara-jal",
+      "zapopan-jal"
+    ],
+    "levelId": "basic",
+    "displayPrice": "Desde $150 MXN",
+    "delivery": "Entrega a domicilio en Guadalajara y Zapopan.",
+    "pickupPoints": [
+      "Colonia Americana, Guadalajara"
+    ],
+    "openingHours": "Lunes a sábado, 8:00 a.m. a 6:00 p.m.",
+    "leadTime": "Pedidos para eventos con 2 días de anticipación.",
+    "whatsapp": "523348217208",
+    "socials": [],
+    "items": [
+      {
+        "name": "Café de origen",
+        "price": 150,
+        "description": "Bolsa de 250 g, tostado reciente.",
+        "image": "https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=600&q=80",
+        "type": "product"
+      },
+      {
+        "name": "Caja de pan dulce",
+        "price": 220,
+        "description": "Selección de 6 piezas",
+        "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80",
+        "type": "product"
+      },
+      {
+        "name": "Regalo cafetero",
+        "price": 380,
+        "description": "Café de origen y taza artesanal, listos para regalar.",
+        "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80",
+        "type": "product"
+      }
+    ]
+  },
+  {
+    "id": "muestra-02",
+    "name": "Casa Oliva",
+    "slug": "casa-oliva",
+    "category": "Cuidado personal",
+    "logo": null,
+    "description": "Productos botánicos para una rutina de cuidado sencilla, práctica y hecha con ingredientes de origen natural.",
+    "image": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=80",
+    "imageAlt": "Productos de cuidado personal",
+    "gallery": [
+      "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=900&q=80"
+    ],
+    "demo": false,
+    "locationIds": [
+      "zapopan-jal"
+    ],
+    "levelId": "recommended",
+    "displayPrice": "Desde $120 MXN",
+    "delivery": "Entregas locales en Zapopan y puntos acordados en Guadalajara.",
+    "pickupPoints": [
+      "Zona Andares, Zapopan"
+    ],
+    "openingHours": "Lunes a sábado, 10:00 a.m. a 7:00 p.m.",
+    "leadTime": "Consulta disponibilidad de cada producto.",
+    "whatsapp": "523348217208",
+    "socials": [],
+    "items": [
+      {
+        "name": "Jabón botánico",
+        "price": 120,
+        "description": "Jabón de ingredientes vegetales con aroma suave.",
+        "image": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=600&q=80",
+        "type": "product"
+      },
+      {
+        "name": "Crema corporal",
+        "price": 240,
+        "description": "Presentación de 250 ml",
+        "image": "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=600&q=80",
+        "type": "product"
+      },
+      {
+        "name": "Set de regalo",
+        "price": 390,
+        "description": "Tres productos de cuidado",
+        "image": "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=600&q=80",
+        "type": "product"
+      }
+    ]
+  },
+  {
+    "id": "muestra-03",
+    "name": "Taller Cobalto",
+    "slug": "taller-cobalto",
+    "category": "Cerámica artesanal",
+    "logo": null,
+    "description": "Cerámica hecha a mano en piezas funcionales que aportan personalidad a tu hogar y mesa.",
+    "image": "https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?auto=format&fit=crop&w=900&q=80",
+    "imageAlt": "Piezas de cerámica artesanal",
+    "gallery": [
+      "https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1565193298595-6a1d1d5d8b7c?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=900&q=80"
+    ],
+    "demo": false,
+    "locationIds": [
+      "guadalajara-jal"
+    ],
+    "levelId": "featured",
+    "displayPrice": "Desde $280 MXN",
+    "delivery": "Entrega local y envíos dentro de la zona metropolitana.",
+    "pickupPoints": [
+      "Centro de Guadalajara"
+    ],
+    "openingHours": "Martes a sábado, 11:00 a.m. a 6:00 p.m.",
+    "leadTime": "Piezas por encargo listas en 5 a 7 días.",
+    "whatsapp": "523348217208",
+    "socials": [],
+    "items": [
+      {
+        "name": "Taza de cerámica",
+        "price": 280,
+        "description": "Pieza hecha a mano",
+        "image": "https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?auto=format&fit=crop&w=600&q=80",
+        "type": "product"
+      },
+      {
+        "name": "Plato de servicio",
+        "price": 420,
+        "description": "Cerámica esmaltada",
+        "image": "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=600&q=80",
+        "type": "product"
+      },
+      {
+        "name": "Set de mesa",
+        "price": 950,
+        "description": "Cuatro piezas artesanales ",
+        "image": "https://images.unsplash.com/photo-1565193298595-6a1d1d5d8b7c?auto=format&fit=crop&w=600&q=80",
+        "type": "product"
+      }
+    ]
+  },
+  {
+    "id": "casa-encino",
+    "name": "Casa Encino",
+    "slug": "casa-encino",
+    "category": "Hogar",
+    "description": "Detalles funcionales y objetos cotidianos para hacer de cada espacio un lugar más acogedor.",
+    "image": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80",
+    "imageAlt": "Sala cálida con detalles para el hogar",
+    "gallery": [
+      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80"
+    ],
+    "locationIds": [
+      "guadalajara-jal",
+      "zapopan-jal"
+    ],
+    "levelId": "recommended",
+    "displayPrice": "Desde $180 MXN",
+    "delivery": "Entrega local en Guadalajara y Zapopan.",
+    "pickupPoints": [],
+    "openingHours": "Lunes a sábado, 10:00 a.m. a 7:00 p.m.",
+    "leadTime": "Consulta disponibilidad.",
+    "whatsapp": "523348217208",
+    "socials": [],
+    "items": []
+  },
+  {
+    "id": "onda-audio",
+    "name": "Onda Audio",
+    "slug": "onda-audio",
+    "category": "Tecnología",
+    "description": "Accesorios de audio y tecnología útil para disfrutar música y trabajar desde cualquier lugar.",
+    "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80",
+    "imageAlt": "Audífonos inalámbricos de diadema",
+    "gallery": [
+      "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80"
+    ],
+    "locationIds": [
+      "guadalajara-jal",
+      "zapopan-jal"
+    ],
+    "levelId": "recommended",
+    "displayPrice": "Desde $490 MXN",
+    "delivery": "Entrega local y punto de entrega acordado.",
+    "pickupPoints": [],
+    "openingHours": "Lunes a sábado, 10:00 a.m. a 7:00 p.m.",
+    "leadTime": "Consulta disponibilidad.",
+    "whatsapp": "523348217208",
+    "socials": [],
+    "items": []
+  },
+  {
+    "id": "madera-viva",
+    "name": "Madera Viva",
+    "slug": "madera-viva",
+    "category": "Muebles",
+    "description": "Muebles y piezas de madera para espacios prácticos, cómodos y con carácter.",
+    "image": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80",
+    "imageAlt": "Sillón de acento en una sala luminosa",
+    "gallery": [
+      "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80"
+    ],
+    "locationIds": [
+      "guadalajara-jal",
+      "zapopan-jal"
+    ],
+    "levelId": "recommended",
+    "displayPrice": "Desde $1,900 MXN",
+    "delivery": "Envío local en la zona metropolitana.",
+    "pickupPoints": [],
+    "openingHours": "Lunes a sábado, 9:00 a.m. a 6:00 p.m.",
+    "leadTime": "Piezas sobre pedido con entrega de 7 a 10 días.",
+    "whatsapp": "523348217208",
+    "socials": [],
+    "items": []
+  },
+  {
+    "id": "punto-fino-herramientas",
+    "name": "Punto Fino Herramientas",
+    "slug": "punto-fino-herramientas",
+    "category": "Herramientas",
+    "description": "Herramientas y accesorios confiables para reparar, crear y mejorar en casa.",
+    "image": "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=900&q=80",
+    "imageAlt": "Herramientas manuales organizadas en un taller",
+    "gallery": [
+      "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=900&q=80"
+    ],
+    "locationIds": [
+      "guadalajara-jal",
+      "zapopan-jal"
+    ],
+    "levelId": "featured",
+    "displayPrice": "Desde $250 MXN",
+    "delivery": "Entrega local y punto de entrega acordado.",
+    "pickupPoints": [],
+    "openingHours": "Lunes a sábado, 9:00 a.m. a 6:00 p.m.",
+    "leadTime": "Consulta existencias.",
+    "whatsapp": "523348217208",
+    "socials": [],
+    "items": []
+  }
+]

@@ -1,0 +1,9 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import BrandWhatsappIcon from '@tabler/icons/outline/brand-whatsapp.svg?raw';
+const whatsapp = `https://wa.me/523348217208?text=${encodeURIComponent('Hola, quiero contactar a Buen Punto GDL.')}`;
+---
+<SiteLayout title="Contacto — Buen Punto GDL" description="Ponte en contacto con Buen Punto GDL.">
+  <section class="page-hero"><div class="wrap"><p class="eyebrow">Estamos para escucharte</p><h1>Platiquemos.</h1><p>¿Tienes un negocio local, una recomendación o simplemente quieres saludar? Nos encantará saber de ti.</p></div></section>
+  <section class="page-content wrap"><div class="simple-panel"><p class="section-kicker">Contacto directo</p><h2>Escríbenos por WhatsApp.</h2><p>Cuéntanos qué necesitas o platiquemos de tu emprendimiento. Te leemos en el <strong>33 4821 7208</strong>.</p><a class="button-primary" href={whatsapp} target="_blank" rel="noopener noreferrer"><span class="tabler-icon" set:html={BrandWhatsappIcon} aria-hidden="true"></span>Iniciar conversación ↗</a></div></section>
+</SiteLayout>

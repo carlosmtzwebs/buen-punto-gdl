@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+# Añade aquí la URL absoluta del sitemap cuando se configure el dominio definitivo.

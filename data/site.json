@@ -1,0 +1,8 @@
+{
+  "brand": { "name": "Buen Punto", "edition": "GDL", "futureName": "Buen Punto MX" },
+  "locale": "es-MX",
+  "market": { "city": "Guadalajara", "region": "Jalisco", "country": "México", "areas": ["Guadalajara", "Zapopan", "zona metropolitana"] },
+  "contact": { "email": null, "formAvailable": false },
+  "features": { "products": true, "services": false, "providers": false, "affiliates": false },
+  "seo": { "title": "Buen Punto GDL — Un mismo punto. Muchas oportunidades.", "description": "Descubre productos locales y promociona tu negocio en internet con Buen Punto GDL." }
+}

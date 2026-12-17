@@ -1,0 +1,4 @@
+[
+  { "id": "guadalajara-jal", "name": "Guadalajara", "region": "Jalisco", "country": "MX", "type": "city", "active": true },
+  { "id": "zapopan-jal", "name": "Zapopan", "region": "Jalisco", "country": "MX", "type": "city", "active": true }
+]

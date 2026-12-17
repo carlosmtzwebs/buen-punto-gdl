@@ -1,0 +1,25 @@
+---
+const { item, categoryName, business, level, zones = [], kind = 'Producto' } = Astro.props;
+const isService = kind === 'Servicio';
+const price = isService ? item.priceFrom : item.price;
+const priceText = Number.isFinite(price)
+  ? `${isService ? 'Desde ' : ''}${new Intl.NumberFormat('es-MX', { style: 'currency', currency: item.currency || 'MXN', maximumFractionDigits: 0 }).format(price)}`
+  : business?.displayPrice || 'Consulta precio';
+const badge = level?.badge || (business ? null : 'Selección Buen Punto');
+const businessUrl = business ? (level?.detailMode === 'page' ? `/negocios/${business.slug}/` : `/negocios/#${business.slug}`) : '/negocios/';
+const contactNumber = business?.whatsapp || '523348217208';
+const whatsappUrl = `https://wa.me/${contactNumber}?text=${encodeURIComponent(`Hola, vi ${item.title} de ${business?.name || 'Buen Punto GDL'} en Buen Punto y me interesa conocer más.`)}`;
+const locationNames = zones.map((zone) => typeof zone === 'string' ? zone : zone?.name).filter(Boolean);
+const searchText = [item.title, item.description, categoryName, business?.name, ...locationNames].filter(Boolean).join(' ');
+---
+<article class="offer-card" data-directory-card data-category={item.categoryId || item.category} data-locations={(item.locationIds || []).join(' ')} data-business={item.providerId || 'buen-punto'} data-search={searchText}>
+  <a class="offer-card-main" href={businessUrl} aria-label={`Conoce ${business?.name || item.title}`}>
+    <div class="offer-photo"><img src={item.image} alt={item.imageAlt || item.title} loading="lazy" />{badge && <span class:list={['offer-badge', level?.rank >= 3 && 'offer-badge-featured']}>{badge}</span>}</div>
+    <div class="offer-copy">
+      <div class="offer-tags"><span>{categoryName || item.category || (isService ? 'Servicio local' : 'Producto')}</span>{locationNames.map((name) => <span class="offer-zone">{name}</span>)}</div>
+      <p class="offer-kind">{kind}</p><h3>{item.title}</h3><p class="offer-description">{item.description}</p>
+      {business && <p class="offer-business">De <strong>{business.name}</strong></p>}
+    </div>
+  </a>
+  <div class="offer-bottom"><a class="offer-price-link" href={businessUrl}>{priceText}</a><a class="offer-whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Contactar <span aria-hidden="true">↗</span></a></div>
+</article>

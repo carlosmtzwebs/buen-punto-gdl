@@ -1,0 +1,406 @@
+---
+import { ClientRouter } from "astro:transitions";
+import "../input.css";
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
+import BrandWhatsappIcon from "@tabler/icons/outline/brand-whatsapp.svg?raw";
+const {
+  title = "Buen Punto GDL — Un mismo punto. Muchas oportunidades.",
+  description = "Descubre productos de emprendedores y negocios locales en Buen Punto GDL.",
+  current = "",
+} = Astro.props;
+const whatsappLink = `https://wa.me/523348217208?text=${encodeURIComponent("Hola, quiero información para promocionar mi negocio con Buen Punto GDL.")}`;
+const links = [
+  { href: "/", label: "Inicio" },
+  { href: "/productos/", label: "Productos" },
+  { href: "/negocios/", label: "Negocios" },
+  { href: "/servicios/", label: "Servicios" },
+];
+---
+
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0B2D5B" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <ClientRouter />
+  </head>
+  <body>
+    <div class="announcement">
+      <span>Hecho cerca, recomendado con cariño</span>
+      <span class="announcement-city">
+        Guadalajara, Jalisco <i aria-hidden="true">⌖</i>
+      </span>
+    </div>
+    <header class="site-header">
+      <div class="header-inner wrap">
+        <a class="brand" href="/" aria-label="Buen Punto GDL, inicio">
+          <img
+            src="/imgs/Logo-Buen_Punto_GDL.png"
+            alt="Buen Punto GDL"
+            width="178"
+            height="70"
+          />
+        </a>
+        <button
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Abrir menú"
+        >
+          <span></span>
+          <span></span>
+        </button>
+        <nav
+          id="primary-nav"
+          class="primary-nav"
+          aria-label="Navegación principal"
+        >
+          {links.map((link) => (
+            <a
+              class:list={["nav-link", current === link.href && "is-current"]}
+              href={link.href}
+            >
+              {link.label}
+            </a>
+          ))}
+          <a class="nav-cta" href="/para-negocios/">
+            Promociona tu negocio <span aria-hidden="true">↗</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+    <main id="contenido">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-main">
+        <div class="footer-brand">
+          <a href="/" aria-label="Buen Punto GDL, inicio">
+            <img
+              src="/imgs/Icono-Blanco-Buen_Punto_GDL-01.png"
+              alt=""
+              width="58"
+              height="58"
+            />
+            <span>
+              Buen Punto<small>GDL</small>
+            </span>
+          </a>
+          <p>Un punto de encuentro para descubrir lo que vale la pena.</p>
+        </div>
+        <div class="footer-links">
+          <span class="footer-label">Explora</span>
+          <a href="/productos/">Productos</a>
+          <a href="/negocios/">Negocios locales</a>
+          <a href="/servicios/">Servicios</a>
+        </div>
+        <div class="footer-links">
+          <span class="footer-label">Buen Punto</span>
+          <a href="/para-negocios/">Para negocios</a>
+          <a href="/contacto/">Contacto</a>
+          <a href="/aviso-de-privacidad/">Privacidad</a>
+        </div>
+        <div class="footer-signoff">
+          <span class="footer-point">Un mismo punto.</span>
+          <strong>
+            Muchas oportunidades<span>.</span>
+          </strong>
+          <i></i>
+        </div>
+      </div>
+      <div class="wrap footer-bottom">
+        <span>© 2026 Buen Punto GDL</span>
+        <span>Una marca local, para encontrar de todo.</span>
+      </div>
+    </footer>
+    <a
+      class="whatsapp-float"
+      href={whatsappLink}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Escríbenos por WhatsApp para promocionar tu negocio"
+    >
+      <span
+        class="whatsapp-float-icon"
+        set:html={BrandWhatsappIcon}
+        aria-hidden="true"
+      />
+      <span class="whatsapp-float-copy">
+        <strong>¿Tienes un negocio?</strong>
+        <small>Queremos que seas parte</small>
+      </span>
+    </a>
+    <dialog
+      class="lightbox-dialog"
+      id="image-lightbox"
+      aria-label="Imagen ampliada"
+    >
+      <button
+        class="detail-close"
+        type="button"
+        data-close-lightbox
+        aria-label="Cerrar imagen"
+      >
+        ×
+      </button>
+      <img id="lightbox-image" alt="" />
+    </dialog>
+    <script>
+      import { gsap } from "gsap";
+      import { ScrollTrigger } from "gsap/ScrollTrigger";
+      import Swiper from "swiper";
+      import {
+        A11y,
+        Autoplay,
+        Keyboard,
+        Navigation,
+        Pagination,
+      } from "swiper/modules";
+      gsap.registerPlugin(ScrollTrigger);
+      const initializeSwipers = () => {
+        document.querySelectorAll("[data-swiper]").forEach((element) => {
+          if (element.swiper) element.swiper.destroy(true, true);
+          const section =
+            element.closest(".swiper-section") || element.parentElement;
+          const next = section.querySelector(".swiper-button-next");
+          const previous = section.querySelector(".swiper-button-prev");
+          const pagination = section.querySelector(".swiper-pagination");
+          const isHero = element.dataset.swiper === "hero";
+          if (element.dataset.random === "true") {
+            const wrapper = element.querySelector(".swiper-wrapper");
+            [...(wrapper?.children || [])]
+              .sort(() => Math.random() - 0.5)
+              .forEach((slide) => wrapper.append(slide));
+          }
+          const reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+          ).matches;
+          const slideCount = element.querySelectorAll(".swiper-slide").length;
+          const autoplayEnabled =
+            isHero &&
+            element.dataset.autoplay === "true" &&
+            slideCount > 1 &&
+            !reducedMotion;
+          new Swiper(element, {
+            modules: [A11y, Autoplay, Keyboard, Navigation, Pagination],
+            slidesPerView: isHero ? 1 : 1.08,
+            spaceBetween: isHero ? 0 : 16,
+            loop: autoplayEnabled,
+            autoplay: autoplayEnabled
+              ? {
+                  delay: 5200,
+                  disableOnInteraction: false,
+                  pauseOnMouseEnter: true,
+                }
+              : false,
+            navigation: { nextEl: next, prevEl: previous },
+            pagination: { el: pagination, clickable: true },
+            keyboard: { enabled: true, onlyInViewport: true },
+            a11y: { enabled: true },
+            watchOverflow: true,
+            breakpoints: isHero
+              ? {}
+              : { 600: { slidesPerView: 2.1 }, 980: { slidesPerView: 3.1 } },
+          });
+        });
+      };
+      const init = () => {
+        ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+        initializeSwipers();
+        const button = document.querySelector(".menu-toggle");
+        const nav = document.querySelector("#primary-nav");
+        if (button && nav && !button.dataset.ready) {
+          button.dataset.ready = "true";
+          const close = () => {
+            button.setAttribute("aria-expanded", "false");
+            nav.dataset.open = "false";
+          };
+          button.addEventListener("click", () => {
+            const open = button.getAttribute("aria-expanded") !== "true";
+            button.setAttribute("aria-expanded", String(open));
+            nav.dataset.open = String(open);
+          });
+          nav.addEventListener("click", (event) => {
+            if (event.target.closest("a")) close();
+          });
+          document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") close();
+          });
+        }
+        document.querySelectorAll(".filter-button").forEach((filter) => {
+          if (filter.dataset.ready) return;
+          filter.dataset.ready = "true";
+          filter.addEventListener("click", () => {
+            const category = filter.dataset.category;
+            document
+              .querySelectorAll(".filter-button")
+              .forEach((item) =>
+                item.setAttribute("aria-pressed", String(item === filter)),
+              );
+            document
+              .querySelectorAll("[data-product-category]")
+              .forEach((card) => {
+                card.hidden =
+                  category !== "all" &&
+                  card.dataset.productCategory !== category;
+              });
+          });
+        });
+        document.querySelectorAll(".zone-button").forEach((filter) => {
+          if (filter.dataset.ready) return;
+          filter.dataset.ready = "true";
+          filter.addEventListener("click", () => {
+            const zone = filter.dataset.zone;
+            document
+              .querySelectorAll(".zone-button")
+              .forEach((item) =>
+                item.setAttribute("aria-pressed", String(item === filter)),
+              );
+            document
+              .querySelectorAll("[data-business-locations]")
+              .forEach((card) => {
+                const zones = card.dataset.businessLocations
+                  .split(" ")
+                  .filter(Boolean);
+                card.hidden = zone !== "all" && !zones.includes(zone);
+              });
+          });
+        });
+        document.querySelectorAll("[data-directory]").forEach((directory) => {
+          if (directory.dataset.ready) return;
+          directory.dataset.ready = "true";
+          const params = new URLSearchParams(window.location.search);
+          const initialZone = params.get("zona");
+          const zoneSelect = directory.querySelector(
+            '[data-directory-filter="zone"]',
+          );
+          if (
+            initialZone &&
+            zoneSelect &&
+            [...zoneSelect.options].some(
+              (option) => option.value === initialZone,
+            )
+          )
+            zoneSelect.value = initialZone;
+          const applyFilters = () => {
+            const value = (name) =>
+              directory.querySelector(`[data-directory-filter="${name}"]`)
+                ?.value || "all";
+            const category = value("category");
+            const zone = value("zone");
+            const business = value("business");
+            const query = (
+              directory.querySelector('[data-directory-filter="search"]')
+                ?.value || ""
+            )
+              .trim()
+              .toLocaleLowerCase("es-MX");
+            const cards = [
+              ...directory.querySelectorAll("[data-directory-card]"),
+            ];
+            let visible = 0;
+            cards.forEach((card) => {
+              const zones = (card.dataset.locations || "")
+                .split(" ")
+                .filter(Boolean);
+              const matches =
+                (category === "all" || card.dataset.category === category) &&
+                (zone === "all" || zones.includes(zone)) &&
+                (business === "all" || card.dataset.business === business) &&
+                (!query ||
+                  (card.dataset.search || "")
+                    .toLocaleLowerCase("es-MX")
+                    .includes(query));
+              card.hidden = !matches;
+              const slide = card.closest(".swiper-slide");
+              if (slide) slide.hidden = !matches;
+              if (matches) visible++;
+            });
+            const empty = directory.querySelector(".directory-empty");
+            if (empty) empty.hidden = visible !== 0;
+            directory
+              .querySelectorAll("[data-swiper]")
+              .forEach((element) => element.swiper?.update());
+          };
+          directory
+            .querySelectorAll("[data-directory-filter]")
+            .forEach((control) =>
+              control.addEventListener(
+                control.tagName === "INPUT" ? "input" : "change",
+                applyFilters,
+              ),
+            );
+          applyFilters();
+        });
+        document.querySelectorAll("[data-open-business]").forEach((button) => {
+          if (button.dataset.ready) return;
+          button.dataset.ready = "true";
+          button.addEventListener("click", () => {
+            const modal = document.querySelector("#business-detail-modal");
+            const content = document.querySelector("#business-modal-content");
+            const template = document.querySelector(
+              `#business-template-${button.dataset.openBusiness}`,
+            );
+            if (!modal || !content || !template) return;
+            content.replaceChildren(template.content.cloneNode(true));
+            modal.showModal();
+          });
+        });
+        document.querySelectorAll("[data-close-business]").forEach((button) => {
+          if (button.dataset.ready) return;
+          button.dataset.ready = "true";
+          button.addEventListener("click", () =>
+            button.closest("dialog")?.close(),
+          );
+        });
+        if (!document.documentElement.dataset.lightboxReady) {
+          document.documentElement.dataset.lightboxReady = "true";
+          document.addEventListener("click", (event) => {
+            const button = event.target.closest("[data-open-lightbox]");
+            if (!button) return;
+            const dialog = document.querySelector("#image-lightbox");
+            const image = document.querySelector("#lightbox-image");
+            if (!dialog || !image) return;
+            image.src = button.dataset.image;
+            image.alt = button.dataset.alt || "";
+            dialog.showModal();
+          });
+        }
+        document.querySelectorAll("[data-close-lightbox]").forEach((button) => {
+          if (button.dataset.ready) return;
+          button.dataset.ready = "true";
+          button.addEventListener("click", () =>
+            button.closest("dialog")?.close(),
+          );
+        });
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+          return;
+        gsap.utils.toArray(".reveal:not([data-revealed])").forEach((element) =>
+          gsap.fromTo(
+            element,
+            { y: 22, autoAlpha: 0 },
+            {
+              y: 0,
+              autoAlpha: 1,
+              duration: 0.65,
+              ease: "power2.out",
+              scrollTrigger: { trigger: element, start: "top 90%", once: true },
+              onComplete() {
+                element.dataset.revealed = "true";
+              },
+            },
+          ),
+        );
+      };
+      init();
+      document.addEventListener("astro:page-load", init);
+    </script>
+  </body>
+</html>

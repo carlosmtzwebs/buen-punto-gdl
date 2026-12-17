@@ -1,0 +1,8 @@
+[
+  { "id": "hogar", "name": "Hogar", "description": "Ideas útiles para cada espacio.", "image": "/assets/images/categories/hogar.svg", "href": "/productos/?categoria=hogar", "active": true },
+  { "id": "tecnologia", "name": "Tecnología", "description": "Accesorios y tecnología cotidiana.", "image": "/assets/images/categories/tecnologia.svg", "href": "/productos/?categoria=tecnologia", "active": true },
+  { "id": "muebles", "name": "Muebles", "description": "Piezas prácticas para vivir mejor.", "image": "/assets/images/categories/muebles.svg", "href": "/productos/?categoria=muebles", "active": true },
+  { "id": "herramientas", "name": "Herramientas", "description": "Para reparar, crear y mejorar.", "image": "/assets/images/categories/herramientas.svg", "href": "/productos/?categoria=herramientas", "active": true },
+  { "id": "cocina", "name": "Cocina", "description": "Utensilios para hacer más sencillo el día.", "image": "/assets/images/categories/cocina.svg", "href": "/productos/?categoria=cocina", "active": true },
+  { "id": "accesorios", "name": "Accesorios", "description": "Pequeñas cosas que resuelven mucho.", "image": "/assets/images/categories/accesorios.svg", "href": "/productos/?categoria=accesorios", "active": true }
+]

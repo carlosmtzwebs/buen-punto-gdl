@@ -1,0 +1,28 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import OfferCard from '../../components/OfferCard.astro';
+import services from '../../../data/services.json';
+import providers from '../../../data/providers.json';
+import locations from '../../../data/locations.json';
+import levels from '../../../data/levels.json';
+import ChevronLeftIcon from '@tabler/icons/outline/chevron-left.svg?raw';
+import ChevronRightIcon from '@tabler/icons/outline/chevron-right.svg?raw';
+const providerById = Object.fromEntries(providers.map((provider) => [provider.id, provider]));
+const levelById = Object.fromEntries(levels.map((level) => [level.id, level]));
+const serviceCategories = [...new Set(services.map((service) => service.category))];
+const offers = services.map((item) => { const business = providerById[item.providerId]; return { item, business, level: levelById[business?.levelId], categoryName: item.category, zones: (item.locationIds || []).map((id) => locations.find((zone) => zone.id === id)).filter(Boolean), rank: levelById[business?.levelId]?.rank || 0 }; }).sort((a, b) => b.rank - a.rank);
+const premium = offers.filter((offer) => offer.rank >= 3);
+const carousel = offers.filter((offer) => offer.rank >= 2).slice(0, 9);
+---
+<SiteLayout current="/servicios/" title="Servicios locales — Buen Punto GDL" description="Encuentra servicios y profesionales locales en Guadalajara por categoría y zona.">
+  <section class="page-hero"><div class="wrap"><p class="eyebrow">Talento que resuelve</p><h1>Encuentra servicios<br />cerca de ti.</h1><p>Explora servicios por categoría, zona o negocio. Conoce profesionales locales y encuentra justo lo que necesitas.</p></div></section>
+  <section class="page-content wrap">
+    {premium.length > 0 ? <section class="swiper-section directory-swiper-block"><div class="directory-shelf-title"><div><p class="section-kicker">Nuestros favoritos</p><h2>Servicios destacados</h2></div></div><div class="swiper" data-swiper="hero"><div class="swiper-wrapper">{premium.map(({ item, business, level, categoryName, zones }) => <div class="swiper-slide"><OfferCard item={item} business={business} level={level} categoryName={categoryName} zones={zones} kind="Servicio" /></div>)}</div><div class="swiper-pagination"></div><button class="swiper-button-prev" type="button" aria-label="Servicio anterior"><span set:html={ChevronLeftIcon} aria-hidden="true"></span></button><button class="swiper-button-next" type="button" aria-label="Siguiente servicio"><span set:html={ChevronRightIcon} aria-hidden="true"></span></button></div></section> : <p class="directory-empty featured-empty">Por el momento no hay servicios destacados. Pronto habrá nuevas opciones para descubrir.</p>}
+    {carousel.length > 0 ? <section class="swiper-section directory-swiper-block"><div class="directory-shelf-title"><div><p class="section-kicker">Selección local</p><h2>Servicios recomendados</h2></div></div><div class="swiper offer-swiper" data-swiper="carousel"><div class="swiper-wrapper">{carousel.map(({ item, business, level, categoryName, zones }) => <div class="swiper-slide"><OfferCard item={item} business={business} level={level} categoryName={categoryName} zones={zones} kind="Servicio" /></div>)}</div><div class="swiper-pagination"></div><button class="swiper-button-prev" type="button" aria-label="Servicio anterior"><span set:html={ChevronLeftIcon} aria-hidden="true"></span></button><button class="swiper-button-next" type="button" aria-label="Siguiente servicio"><span set:html={ChevronRightIcon} aria-hidden="true"></span></button></div></section> : <p class="directory-empty featured-empty">Por el momento no hay servicios recomendados. Estamos sumando más opciones a la vitrina.</p>}
+    <div data-directory>
+      <div class="directory-filters" aria-label="Filtrar todos los servicios"><label>Categoría<select data-directory-filter="category"><option value="all">Todas las categorías</option>{serviceCategories.map((category) => <option value={category}>{category}</option>)}</select></label><label>Zona<select data-directory-filter="zone"><option value="all">Todas las zonas</option>{locations.filter((zone) => zone.active).map((zone) => <option value={zone.id}>{zone.name}</option>)}</select></label><label>Negocio<select data-directory-filter="business"><option value="all">Todos los negocios</option>{providers.map((provider) => <option value={provider.id}>{provider.name}</option>)}</select></label></div>
+      <div class="directory-shelf-title"><div><p class="section-kicker">Directorio completo</p><h2>Todos los servicios</h2></div></div><div class="product-grid directory-grid">{offers.map(({ item, business, level, categoryName, zones }) => <OfferCard item={item} business={business} level={level} categoryName={categoryName} zones={zones} kind="Servicio" />)}</div>
+      <p class="directory-empty" hidden>No encontramos servicios con esos filtros. Prueba otra categoría, zona o negocio.</p>
+    </div>
+  </section>
+</SiteLayout>

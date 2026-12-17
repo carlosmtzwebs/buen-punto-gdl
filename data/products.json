@@ -1,0 +1,239 @@
+[
+  {
+    "id": "demo-cafe-especialidad",
+    "slug": "cafe-de-origen",
+    "title": "Café de origen para tus mañanas",
+    "description": "Granos de especialidad con notas suaves y tostado reciente.",
+    "categoryId": "cocina",
+    "image": "https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=800&q=80",
+    "imageAlt": "Taza de café recién preparado en una cafetería",
+    "brand": null,
+    "price": 150,
+    "currency": "MXN",
+    "featured": true,
+    "demo": true,
+    "availability": "preview",
+    "affiliateUrl": null,
+    "providerId": "muestra-01",
+    "locationIds": [
+      "guadalajara-jal",
+      "zapopan-jal"
+    ]
+  },
+  {
+    "id": "demo-cuidado-natural",
+    "slug": "cuidado-natural",
+    "title": "Cuidado diario hecho con ingredientes nobles",
+    "description": "Una rutina sencilla con fórmulas pensadas para todos los días.",
+    "categoryId": "accesorios",
+    "image": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=800&q=80",
+    "imageAlt": "Productos de cuidado personal y belleza",
+    "brand": null,
+    "price": 120,
+    "currency": "MXN",
+    "featured": true,
+    "demo": true,
+    "availability": "preview",
+    "affiliateUrl": null,
+    "providerId": "muestra-02",
+    "locationIds": [
+      "zapopan-jal"
+    ]
+  },
+  {
+    "id": "demo-tote-artesanal",
+    "slug": "taza-ceramica",
+    "title": "Taza de cerámica hecha a mano",
+    "description": "Una pieza artesanal para acompañar tu café favorito.",
+    "categoryId": "cocina",
+    "image": "https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?auto=format&fit=crop&w=800&q=80",
+    "imageAlt": "Taza y piezas de cerámica artesanal",
+    "brand": null,
+    "price": 280,
+    "currency": "MXN",
+    "featured": true,
+    "demo": true,
+    "availability": "preview",
+    "affiliateUrl": null,
+    "providerId": "muestra-03",
+    "locationIds": [
+      "guadalajara-jal"
+    ]
+  },
+  {
+    "id": "demo-cocina-ceramica",
+    "slug": "plato-ceramica",
+    "title": "Plato artesanal para compartir",
+    "description": "Cerámica esmaltada para servir tus recetas favoritas.",
+    "categoryId": "cocina",
+    "image": "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=800&q=80",
+    "imageAlt": "Cerámica artesanal para la mesa",
+    "brand": null,
+    "price": 420,
+    "currency": "MXN",
+    "featured": true,
+    "demo": true,
+    "availability": "preview",
+    "affiliateUrl": null,
+    "providerId": "muestra-03",
+    "locationIds": [
+      "zapopan-jal"
+    ]
+  },
+  {
+    "id": "demo-audio-portatil",
+    "slug": "audio-portatil",
+    "title": "Música para llevar contigo",
+    "description": "Audífonos inalámbricos con sonido nítido y batería para acompañarte todo el día.",
+    "categoryId": "tecnologia",
+    "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+    "imageAlt": "Audífonos inalámbricos",
+    "brand": null,
+    "price": 690,
+    "currency": "MXN",
+    "featured": true,
+    "demo": true,
+    "availability": "preview",
+    "affiliateUrl": null,
+    "providerId": "onda-audio",
+    "locationIds": [
+      "zapopan-jal"
+    ]
+  },
+  {
+    "id": "demo-silla-acento",
+    "slug": "silla-acento",
+    "title": "Un rincón cómodo para hacer pausa",
+    "description": "Sillón compacto de líneas suaves para sumar comodidad y color a tu sala.",
+    "categoryId": "muebles",
+    "image": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80",
+    "imageAlt": "Sillón de acento en una sala luminosa",
+    "brand": null,
+    "price": 2450,
+    "currency": "MXN",
+    "featured": true,
+    "demo": true,
+    "availability": "preview",
+    "affiliateUrl": null,
+    "providerId": "madera-viva",
+    "locationIds": [
+      "guadalajara-jal"
+    ]
+  },
+  {
+    "id": "demo-herramientas",
+    "slug": "herramientas-para-taller",
+    "title": "Herramientas para tus proyectos en casa",
+    "description": "Juego de herramientas esenciales para reparaciones y proyectos en casa.",
+    "categoryId": "herramientas",
+    "image": "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=800&q=80",
+    "imageAlt": "Herramientas manuales organizadas en un taller",
+    "brand": null,
+    "price": 380,
+    "currency": "MXN",
+    "featured": true,
+    "demo": true,
+    "availability": "preview",
+    "affiliateUrl": null,
+    "providerId": "punto-fino-herramientas",
+    "locationIds": [
+      "zapopan-jal"
+    ]
+  },
+  {
+    "id": "casa-encino-lampara",
+    "slug": "lampara-mesa-encino",
+    "title": "Lámpara de mesa Encino",
+    "description": "Luz cálida y diseño natural para darle un nuevo ambiente a tu rincón favorito.",
+    "categoryId": "hogar",
+    "image": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80",
+    "imageAlt": "Lámpara de mesa de luz cálida",
+    "price": 780,
+    "currency": "MXN",
+    "featured": true,
+    "providerId": "casa-encino",
+    "locationIds": [
+      "guadalajara-jal"
+    ]
+  },
+  {
+    "id": "casa-encino-organizador",
+    "slug": "organizador-madera",
+    "title": "Organizador de madera natural",
+    "description": "Una forma sencilla de mantener en orden los pequeños objetos de cada día.",
+    "categoryId": "hogar",
+    "image": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80",
+    "imageAlt": "Accesorios decorativos de madera para el hogar",
+    "price": 420,
+    "currency": "MXN",
+    "featured": true,
+    "providerId": "casa-encino",
+    "locationIds": [
+      "zapopan-jal"
+    ]
+  },
+  {
+    "id": "casa-oliva-set-botanico",
+    "slug": "set-botanico-diario",
+    "title": "Set botánico para el cuidado diario",
+    "description": "Una combinación de esenciales con aromas suaves para acompañar tu rutina.",
+    "categoryId": "accesorios",
+    "image": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=800&q=80",
+    "imageAlt": "Set de productos botánicos para cuidado personal",
+    "price": 460,
+    "currency": "MXN",
+    "featured": true,
+    "providerId": "muestra-02",
+    "locationIds": [
+      "guadalajara-jal"
+    ]
+  },
+  {
+    "id": "onda-audio-bocina",
+    "slug": "bocina-bluetooth-portatil",
+    "title": "Bocina portátil para llevar",
+    "description": "Sonido claro en un formato compacto para acompañar tus planes dentro y fuera de casa.",
+    "categoryId": "tecnologia",
+    "image": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=800&q=80",
+    "imageAlt": "Bocina portátil de audio",
+    "price": 890,
+    "currency": "MXN",
+    "featured": true,
+    "providerId": "onda-audio",
+    "locationIds": [
+      "guadalajara-jal"
+    ]
+  },
+  {
+    "id": "madera-viva-banco",
+    "slug": "banco-acento-madera",
+    "title": "Banco de acento en madera",
+    "description": "Una pieza versátil para el recibidor, la sala o ese espacio que pide un asiento extra.",
+    "categoryId": "muebles",
+    "image": "https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?auto=format&fit=crop&w=800&q=80",
+    "imageAlt": "Banco de madera para interiores",
+    "price": 1750,
+    "currency": "MXN",
+    "featured": true,
+    "providerId": "madera-viva",
+    "locationIds": [
+      "zapopan-jal"
+    ]
+  },
+  {
+    "id": "punto-fino-taladro",
+    "slug": "taladro-compacto",
+    "title": "Taladro compacto para proyectos del hogar",
+    "description": "Potencia práctica y agarre cómodo para reparaciones y mejoras cotidianas.",
+    "categoryId": "herramientas",
+    "image": "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=800&q=80",
+    "imageAlt": "Herramientas eléctricas organizadas en un taller",
+    "price": 1290,
+    "currency": "MXN",
+    "featured": true,
+    "providerId": "punto-fino-herramientas",
+    "locationIds": [
+      "guadalajara-jal"
+    ]
+  }
+]
